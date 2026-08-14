@@ -1,25 +1,84 @@
-# Simple Calculator
+import tkinter as tk
 
-num1 = float(input("Enter first number: "))
-num2 = float(input("Enter second number: "))
+# Create window
+window = tk.Tk()
+window.title("Simple Calculator")
+window.geometry("300x400")
 
-print("1. Addition")
-print("2. Subtraction")
-print("3. Multiplication")
-print("4. Division")
+# Display
+display = tk.Entry(window, font=("Arial", 20), justify="right")
+display.pack(fill="both", padx=10, pady=10, ipady=10)
 
-choice = input("Enter your choice: ")
 
-if choice == "1":
-    print("Result =", num1 + num2)
-elif choice == "2":
-    print("Result =", num1 - num2)
-elif choice == "3":
-    print("Result =", num1 * num2)
-elif choice == "4":
-    if num2 != 0:
-        print("Result =", num1 / num2)
+# Functions
+def click(value):
+    display.insert(tk.END, value)
+
+
+def clear():
+    display.delete(0, tk.END)
+
+
+def calculate():
+    try:
+        result = eval(display.get())
+        display.delete(0, tk.END)
+        display.insert(0, result)
+    except:
+        display.delete(0, tk.END)
+        display.insert(0, "Error")
+
+
+# Frame for buttons
+button_frame = tk.Frame(window)
+button_frame.pack()
+
+
+# Buttons
+buttons = [
+    ("7", 0, 0), ("8", 0, 1), ("9", 0, 2), ("/", 0, 3),
+    ("4", 1, 0), ("5", 1, 1), ("6", 1, 2), ("*", 1, 3),
+    ("1", 2, 0), ("2", 2, 1), ("3", 2, 2), ("-", 2, 3),
+    ("0", 3, 0), (".", 3, 1), ("+", 3, 2), ("=", 3, 3)
+]
+
+for text, row, column in buttons:
+
+    if text == "=":
+        button = tk.Button(
+            button_frame,
+            text=text,
+            font=("Arial", 18),
+            command=calculate
+        )
     else:
-        print("Cannot divide by zero")
-else:
-    print("Invalid choice")
+        button = tk.Button(
+            button_frame,
+            text=text,
+            font=("Arial", 18),
+            command=lambda value=text: click(value)
+        )
+
+    button.grid(
+        row=row,
+        column=column,
+        padx=5,
+        pady=5,
+        ipadx=10,
+        ipady=10
+    )
+
+
+# Clear button
+clear_button = tk.Button(
+    window,
+    text="CLEAR",
+    font=("Arial", 16),
+    command=clear
+)
+
+clear_button.pack(pady=10, ipadx=20, ipady=5)
+
+
+# Run calculator
+window.mainloop()
