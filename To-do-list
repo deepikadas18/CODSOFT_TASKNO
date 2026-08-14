@@ -1,81 +1,351 @@
-#to-do-list
+import tkinter as tk
+from tkinter import messagebox
 
+# create window
+window = tk.Tk()
+window.title("to-do list")
+window.geometry("520x620")
+window.configure(bg="#f4f6f8")
+window.resizable(False, False)
+
+# store tasks
 tasks = []
 
-while True:
-    print("\n===== TO-DO LIST =====")
-    print("1. Add Task")
-    print("2. View Tasks")
-    print("3. Update Task")
-    print("4. Delete Task")
-    print("5. Mark Task as Completed")
-    print("6. Exit")
 
-    choice = input("Enter your choice: ")
+# add task
+def add_task():
+    task = task_entry.get().strip()
 
-    if choice == "1":
-        task = input("Enter task: ")
-        tasks.append({"task": task, "completed": False})
-        print("Task added successfully!")
-
-    elif choice == "2":
-        if len(tasks) == 0:
-            print("No tasks available.")
-        else:
-            print("\nYour Tasks:")
-            for i, task in enumerate(tasks, 1):
-                status = "Completed" if task["completed"] else "Pending"
-                print(f"{i}. {task['task']} - {status}")
-
-    elif choice == "3":
-        if len(tasks) == 0:
-            print("No tasks available.")
-        else:
-            for i, task in enumerate(tasks, 1):
-                print(f"{i}. {task['task']}")
-
-            number = int(input("Enter task number to update: "))
-
-            if 1 <= number <= len(tasks):
-                new_task = input("Enter new task: ")
-                tasks[number - 1]["task"] = new_task
-                print("Task updated successfully!")
-            else:
-                print("Invalid task number.")
-
-    elif choice == "4":
-        if len(tasks) == 0:
-            print("No tasks available.")
-        else:
-            for i, task in enumerate(tasks, 1):
-                print(f"{i}. {task['task']}")
-
-            number = int(input("Enter task number to delete: "))
-
-            if 1 <= number <= len(tasks):
-                tasks.pop(number - 1)
-                print("Task deleted successfully!")
-            else:
-                print("Invalid task number.")
-
-    elif choice == "5":
-        if len(tasks) == 0:
-            print("No tasks available.")
-        else:
-            for i, task in enumerate(tasks, 1):
-                print(f"{i}. {task['task']}")
-
-            number = int(input("Enter task number to complete: "))
-
-            if 1 <= number <= len(tasks):
-                tasks[number - 1]["completed"] = True
-                print("Task marked as completed!")
-            else:
-                print("Invalid task number.")
-
-    elif choice == "6":
-        print("Thank you for using To-Do List!")
-        break
-
+    if task == "":
+        messagebox.showwarning("warning", "please enter a task.")
     else:
-        print("Invalid choice. Please try again.")
+        tasks.append({
+            "task": task,
+            "completed": False
+        })
+
+        task_entry.delete(0, tk.END)
+        view_tasks()
+
+
+# view tasks
+def view_tasks():
+    task_list.delete(0, tk.END)
+
+    if len(tasks) == 0:
+        task_list.insert(tk.END, "no tasks available.")
+    else:
+        for i, task in enumerate(tasks, 1):
+            status = "completed" if task["completed"] else "pending"
+
+            task_list.insert(
+                tk.END,
+                f"{i}. {task['task']} - {status}"
+            )
+
+
+# update task
+def update_task():
+    selected = task_list.curselection()
+
+    if not selected:
+        messagebox.showwarning(
+            "warning",
+            "please select a task to update."
+        )
+        return
+
+    index = selected[0]
+
+    if index >= len(tasks):
+        return
+
+    new_task = task_entry.get().strip()
+
+    if new_task == "":
+        messagebox.showwarning(
+            "warning",
+            "please enter the new task."
+        )
+    else:
+        tasks[index]["task"] = new_task
+
+        task_entry.delete(0, tk.END)
+        view_tasks()
+
+        messagebox.showinfo(
+            "success",
+            "task updated successfully!"
+        )
+
+
+# delete task
+def delete_task():
+    selected = task_list.curselection()
+
+    if not selected:
+        messagebox.showwarning(
+            "warning",
+            "please select a task to delete."
+        )
+        return
+
+    index = selected[0]
+
+    if index >= len(tasks):
+        return
+
+    tasks.pop(index)
+
+    view_tasks()
+
+    messagebox.showinfo(
+        "success",
+        "task deleted successfully!"
+    )
+
+
+# mark task as completed
+def complete_task():
+    selected = task_list.curselection()
+
+    if not selected:
+        messagebox.showwarning(
+            "warning",
+            "please select a task."
+        )
+        return
+
+    index = selected[0]
+
+    if index >= len(tasks):
+        return
+
+    tasks[index]["completed"] = True
+
+    view_tasks()
+
+
+# exit application
+def exit_app():
+    window.destroy()
+
+
+# create header
+header = tk.Frame(
+    window,
+    bg="#1f3a5f",
+    height=90
+)
+header.pack(fill="x")
+
+
+# title
+title = tk.Label(
+    header,
+    text="to-do list",
+    font=("Arial", 25, "bold"),
+    bg="#1f3a5f",
+    fg="white"
+)
+title.pack(pady=(18, 0))
+
+
+# subtitle
+subtitle = tk.Label(
+    header,
+    text="manage your daily tasks",
+    font=("Arial", 11),
+    bg="#1f3a5f",
+    fg="#d9e6f2"
+)
+subtitle.pack()
+
+
+# create input section
+input_frame = tk.Frame(
+    window,
+    bg="#f4f6f8"
+)
+input_frame.pack(pady=20)
+
+
+# task input
+task_entry = tk.Entry(
+    input_frame,
+    font=("Arial", 14),
+    width=32,
+    relief="solid",
+    bd=1
+)
+task_entry.grid(
+    row=0,
+    column=0,
+    padx=(0, 10),
+    ipady=8
+)
+
+
+# add button
+add_button = tk.Button(
+    input_frame,
+    text="add task",
+    font=("Arial", 11, "bold"),
+    bg="#1f3a5f",
+    fg="white",
+    activebackground="#2e527a",
+    activeforeground="white",
+    relief="flat",
+    cursor="hand2",
+    command=add_task
+)
+add_button.grid(
+    row=0,
+    column=1,
+    ipadx=10,
+    ipady=7
+)
+
+
+# create task list
+list_frame = tk.Frame(
+    window,
+    bg="white",
+    bd=1,
+    relief="solid"
+)
+list_frame.pack(
+    padx=25,
+    pady=5
+)
+
+
+# task list
+task_list = tk.Listbox(
+    list_frame,
+    font=("Arial", 13),
+    width=47,
+    height=12,
+    bg="white",
+    fg="#263238",
+    selectbackground="#1f3a5f",
+    selectforeground="white",
+    relief="flat",
+    bd=0,
+    activestyle="none"
+)
+task_list.pack(
+    padx=10,
+    pady=10
+)
+
+
+# create button section
+button_frame = tk.Frame(
+    window,
+    bg="#f4f6f8"
+)
+button_frame.pack(pady=15)
+
+
+# button style
+button_style = {
+    "font": ("Arial", 10, "bold"),
+    "fg": "white",
+    "relief": "flat",
+    "cursor": "hand2",
+    "width": 14,
+    "pady": 7
+}
+
+
+# view button
+view_button = tk.Button(
+    button_frame,
+    text="view tasks",
+    bg="#607d8b",
+    activebackground="#455a64",
+    command=view_tasks,
+    **button_style
+)
+view_button.grid(
+    row=0,
+    column=0,
+    padx=5,
+    pady=5
+)
+
+
+# update button
+update_button = tk.Button(
+    button_frame,
+    text="update task",
+    bg="#1976a3",
+    activebackground="#145a7a",
+    command=update_task,
+    **button_style
+)
+update_button.grid(
+    row=0,
+    column=1,
+    padx=5,
+    pady=5
+)
+
+
+# delete button
+delete_button = tk.Button(
+    button_frame,
+    text="delete task",
+    bg="#c62828",
+    activebackground="#8e1b1b",
+    command=delete_task,
+    **button_style
+)
+delete_button.grid(
+    row=1,
+    column=0,
+    padx=5,
+    pady=5
+)
+
+
+# completed button
+complete_button = tk.Button(
+    button_frame,
+    text="mark completed",
+    bg="#2e7d32",
+    activebackground="#1b5e20",
+    command=complete_task,
+    **button_style
+)
+complete_button.grid(
+    row=1,
+    column=1,
+    padx=5,
+    pady=5
+)
+
+
+# exit button
+exit_button = tk.Button(
+    window,
+    text="exit",
+    font=("Arial", 10, "bold"),
+    bg="#37474f",
+    fg="white",
+    activebackground="#263238",
+    activeforeground="white",
+    relief="flat",
+    cursor="hand2",
+    command=exit_app
+)
+exit_button.pack(
+    pady=8,
+    ipadx=15,
+    ipady=4
+)
+
+
+# run application
+window.mainloop()
