@@ -1,36 +1,375 @@
+import tkinter as tk
+from tkinter import messagebox
 import random
 
+
+# create window
+window = tk.Tk()
+window.title("rock paper scissors")
+window.geometry("520x600")
+window.configure(bg="#f4f6f8")
+window.resizable(False, False)
+
+
+# scores
 user_score = 0
 computer_score = 0
 
-while True:
-    print("\n--- Rock Paper Scissors ---")
-    user = input("Choose rock, paper, or scissors: ").lower()
 
-    choices = ["rock", "paper", "scissors"]
+# choices
+choices = ["rock", "paper", "scissors"]
+
+
+# play game
+def play_game(user):
+
+    global user_score, computer_score
+
+    # computer chooses randomly
     computer = random.choice(choices)
 
-    print("You chose:", user)
-    print("Computer chose:", computer)
+    # show choices
+    user_choice_label.config(
+        text=f"you chose: {user}"
+    )
 
-    if user not in choices:
-        print("Invalid choice!")
-    elif user == computer:
-        print("It's a tie!")
-    elif (user == "rock" and computer == "scissors") or \
-         (user == "scissors" and computer == "paper") or \
-         (user == "paper" and computer == "rock"):
-        print("You win!")
+    computer_choice_label.config(
+        text=f"computer chose: {computer}"
+    )
+
+    # check result
+    if user == computer:
+
+        result_label.config(
+            text="it's a tie!",
+            fg="#f57c00"
+        )
+
+    elif (
+        (user == "rock" and computer == "scissors")
+        or
+        (user == "scissors" and computer == "paper")
+        or
+        (user == "paper" and computer == "rock")
+    ):
+
         user_score += 1
+
+        result_label.config(
+            text="you win!",
+            fg="#2e7d32"
+        )
+
     else:
-        print("You lose!")
+
         computer_score += 1
 
-    print("Score - You:", user_score, "Computer:", computer_score)
+        result_label.config(
+            text="you lose!",
+            fg="#c62828"
+        )
 
-    again = input("Play again? (yes/no): ").lower()
+    # update score
+    score_label.config(
+        text=f"you: {user_score}       computer: {computer_score}"
+    )
 
-    if again != "yes":
-        print("Final Score - You:", user_score, "Computer:", computer_score)
-        print("Thanks for playing!")
-        break
+
+# reset game
+def reset_game():
+
+    global user_score, computer_score
+
+    user_score = 0
+    computer_score = 0
+
+    user_choice_label.config(
+        text="you chose: -"
+    )
+
+    computer_choice_label.config(
+        text="computer chose: -"
+    )
+
+    result_label.config(
+        text="choose your move",
+        fg="#1f3a5f"
+    )
+
+    score_label.config(
+        text="you: 0       computer: 0"
+    )
+
+
+# exit application
+def exit_game():
+    answer = messagebox.askyesno(
+        "exit",
+        "do you want to exit the game?"
+    )
+
+    if answer:
+        window.destroy()
+
+
+# create header
+header = tk.Frame(
+    window,
+    bg="#1f3a5f",
+    height=110
+)
+header.pack(fill="x")
+
+
+# title
+title_label = tk.Label(
+    header,
+    text="rock paper scissors",
+    font=("Arial", 25, "bold"),
+    bg="#1f3a5f",
+    fg="white"
+)
+title_label.pack(pady=(20, 0))
+
+
+# subtitle
+subtitle_label = tk.Label(
+    header,
+    text="play against the computer",
+    font=("Arial", 11),
+    bg="#1f3a5f",
+    fg="#d9e6f2"
+)
+subtitle_label.pack()
+
+
+# score section
+score_frame = tk.Frame(
+    window,
+    bg="white",
+    bd=1,
+    relief="solid"
+)
+score_frame.pack(
+    padx=30,
+    pady=20,
+    fill="x"
+)
+
+
+# score title
+score_title = tk.Label(
+    score_frame,
+    text="score",
+    font=("Arial", 14, "bold"),
+    bg="white",
+    fg="#263238"
+)
+score_title.pack(pady=(10, 0))
+
+
+# score
+score_label = tk.Label(
+    score_frame,
+    text="you: 0       computer: 0",
+    font=("Arial", 17, "bold"),
+    bg="white",
+    fg="#1f3a5f"
+)
+score_label.pack(pady=10)
+
+
+# choices section
+choice_frame = tk.Frame(
+    window,
+    bg="#f4f6f8"
+)
+choice_frame.pack(pady=5)
+
+
+# instruction
+instruction_label = tk.Label(
+    choice_frame,
+    text="choose your move",
+    font=("Arial", 14, "bold"),
+    bg="#f4f6f8",
+    fg="#263238"
+)
+instruction_label.pack(pady=10)
+
+
+# choice buttons
+button_frame = tk.Frame(
+    choice_frame,
+    bg="#f4f6f8"
+)
+button_frame.pack()
+
+
+# rock button
+rock_button = tk.Button(
+    button_frame,
+    text="rock",
+    font=("Arial", 12, "bold"),
+    bg="#607d8b",
+    fg="white",
+    activebackground="#455a64",
+    activeforeground="white",
+    relief="flat",
+    cursor="hand2",
+    width=12,
+    pady=10,
+    command=lambda: play_game("rock")
+)
+rock_button.grid(
+    row=0,
+    column=0,
+    padx=5
+)
+
+
+# paper button
+paper_button = tk.Button(
+    button_frame,
+    text="paper",
+    font=("Arial", 12, "bold"),
+    bg="#1976a3",
+    fg="white",
+    activebackground="#145a7a",
+    activeforeground="white",
+    relief="flat",
+    cursor="hand2",
+    width=12,
+    pady=10,
+    command=lambda: play_game("paper")
+)
+paper_button.grid(
+    row=0,
+    column=1,
+    padx=5
+)
+
+
+# scissors button
+scissors_button = tk.Button(
+    button_frame,
+    text="scissors",
+    font=("Arial", 12, "bold"),
+    bg="#7b4fa3",
+    fg="white",
+    activebackground="#5e397d",
+    activeforeground="white",
+    relief="flat",
+    cursor="hand2",
+    width=12,
+    pady=10,
+    command=lambda: play_game("scissors")
+)
+scissors_button.grid(
+    row=0,
+    column=2,
+    padx=5
+)
+
+
+# result section
+result_frame = tk.Frame(
+    window,
+    bg="white",
+    bd=1,
+    relief="solid"
+)
+result_frame.pack(
+    padx=30,
+    pady=20,
+    fill="x"
+)
+
+
+# user choice
+user_choice_label = tk.Label(
+    result_frame,
+    text="you chose: -",
+    font=("Arial", 13),
+    bg="white",
+    fg="#263238"
+)
+user_choice_label.pack(pady=(12, 5))
+
+
+# computer choice
+computer_choice_label = tk.Label(
+    result_frame,
+    text="computer chose: -",
+    font=("Arial", 13),
+    bg="white",
+    fg="#263238"
+)
+computer_choice_label.pack(pady=5)
+
+
+# result
+result_label = tk.Label(
+    result_frame,
+    text="choose your move",
+    font=("Arial", 18, "bold"),
+    bg="white",
+    fg="#1f3a5f"
+)
+result_label.pack(pady=12)
+
+
+# bottom buttons
+bottom_frame = tk.Frame(
+    window,
+    bg="#f4f6f8"
+)
+bottom_frame.pack(pady=5)
+
+
+# new game button
+new_game_button = tk.Button(
+    bottom_frame,
+    text="new game",
+    font=("Arial", 10, "bold"),
+    bg="#2e7d32",
+    fg="white",
+    activebackground="#1b5e20",
+    activeforeground="white",
+    relief="flat",
+    cursor="hand2",
+    width=15,
+    pady=8,
+    command=reset_game
+)
+new_game_button.grid(
+    row=0,
+    column=0,
+    padx=5
+)
+
+
+# exit button
+exit_button = tk.Button(
+    bottom_frame,
+    text="exit",
+    font=("Arial", 10, "bold"),
+    bg="#37474f",
+    fg="white",
+    activebackground="#263238",
+    activeforeground="white",
+    relief="flat",
+    cursor="hand2",
+    width=15,
+    pady=8,
+    command=exit_game
+)
+exit_button.grid(
+    row=0,
+    column=1,
+    padx=5
+)
+
+
+# run application
+window.mainloop()
