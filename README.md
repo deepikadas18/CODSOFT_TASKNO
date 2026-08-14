@@ -1,23 +1,11 @@
-# CODSOFT_TASKNO
+CodSoft Python Programming Internship 
 
-Python projects completed as part of my CodSoft Python Programming Internship.
+Completed 3 Python projects: Calculator, To-Do List and Rock Paper Scissors.
+Built interactive GUI applications using Python and Tkinter.
+Practiced functions, lists, dictionaries, conditional statements, event handling and random module.
+This internship helped me gain practical Python programming and problem-solving experience. 🚀
 
- 📂 Projects
-
- 1. Calculator
-An interactive calculator built using Python and Tkinter. It provides a simple graphical user interface with clickable buttons for performing basic arithmetic operations such as addition, subtraction, multiplication, division, modulus and power.
-
-Used: 'Tkinter', 'Entry', 'Button', 'Frame', functions, 'eval()', arithmetic operators and error handling.
-
- 2. To-Do List
-A Python application to add, view, update, delete, and mark tasks as completed.  
-Used: 'input()', lists, dictionaries, 'if-elif-else', 'while' loop.
-
- 3. Rock Paper Scissors Game
-A Python game where the user plays against the computer with score tracking and multiple rounds.  
-Used: 'random' module, 'input()', 'if-elif-else', 'while' loop, variables.
-
- 🛠️ Technologies Used
+ Technologies Used
 
 - Python
 - Tkinter
