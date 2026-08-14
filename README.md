@@ -1,27 +1,29 @@
 # CODSOFT_TASKNO
 
-Python projects completed as part of my **CodSoft Python Programming Internship**.
+Python projects completed as part of my CodSoft Python Programming Internship.
 
-## 📂 Projects
+ 📂 Projects
 
-### 1. Calculator
-A simple Python calculator for basic arithmetic operations like addition, subtraction, multiplication, and division.  
-**Used:** `input()`, `if-elif-else`, variables, arithmetic operators.
+ 1. Calculator
+An interactive calculator built using Python and Tkinter. It provides a simple graphical user interface with clickable buttons for performing basic arithmetic operations such as addition, subtraction, multiplication, division, modulus and power.
 
-### 2. To-Do List
+Used: 'Tkinter', 'Entry', 'Button', 'Frame', functions, 'eval()', arithmetic operators and error handling.
+
+ 2. To-Do List
 A Python application to add, view, update, delete, and mark tasks as completed.  
-**Used:** `input()`, lists, dictionaries, `if-elif-else`, `while` loop.
+Used: 'input()', lists, dictionaries, 'if-elif-else', 'while' loop.
 
-### 3. Rock Paper Scissors Game
+ 3. Rock Paper Scissors Game
 A Python game where the user plays against the computer with score tracking and multiple rounds.  
-**Used:** `random` module, `input()`, `if-elif-else`, `while` loop, variables.
+Used: 'random' module, 'input()', 'if-elif-else', 'while' loop, variables.
 
-## 🛠️ Technologies Used
+ 🛠️ Technologies Used
 
 - Python
+- Tkinter
 - VS Code
 - GitHub
 
-## 👩‍💻 Author
+ 👩‍💻 Author
 
-**Deepika Das**
+Deepika Das
